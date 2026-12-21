@@ -1,0 +1,47 @@
+# in $HOME/.bashrc: source $HOME/.config/bash/init.bash
+
+[ -n "${BASH_VERSION:-}" ] || return 0
+
+case $- in
+  *i*) ;;
+  *) return 0 ;;
+esac;
+
+CUR_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+
+source $CUR_DIR/colors.bash
+source $CUR_DIR/accents.bash
+source $CUR_DIR/git-prompt.sh
+
+toggle_git_dirty(){
+    if [  -z $GIT_PS1_SHOWDIRTYSTATE ]; then
+        export GIT_PS1_SHOWDIRTYSTATE=1
+        printf "Git dirty state is shown."
+    elif [ $GIT_PS1_SHOWDIRTYSTATE -eq 1 ]; then
+        unset GIT_PS1_SHOWDIRTYSTATE
+        printf "Git dirty state is hidden."
+    fi
+}
+
+export PS1='${debian_chroot:+($debian_chroot)}${COLOR_ACCENT1}\u${COLOR_ACCENT2}@${COLOR_ACCENT3}\h:${COLOR_ACCENT2}\w${COLOR_ACCENT5}$(__git_ps1 " (%s)")\n${COLOR_ACCENT4} >${COLOR_RESET} '
+PROMPT_COMMAND='echo'
+
+export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
+export XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
+export XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
+
+export BASHRC="$HOME/.bashrc"
+export VIMRC="$HOME/.vimrc"
+export NVIMRC="$HOME/.config/nvim/init.lua"
+export PIPX_USE_EMOJI=0
+export MANPAGER="nvim +Man!"
+
+alias nv="nvim"
+alias bs="source $BASHRC"
+alias rm="rm -i"
+alias py="python"
+
+if command -v fastfetch >/dev/null 2>&1; then
+  fastfetch
+fi
