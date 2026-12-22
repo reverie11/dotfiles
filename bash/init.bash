@@ -25,7 +25,7 @@ toggle_git_dirty(){
 
 refresh_tmux_ssh() { eval "$(tmux show-env -s SSH_AUTH_SOCK)"; }
 
-export PS1='${debian_chroot:+($debian_chroot)}${COLOR_ACCENT1}\u${COLOR_ACCENT2}@${COLOR_ACCENT3}\h:${COLOR_ACCENT6}\w${COLOR_ACCENT5}$(__git_ps1 " (%s)")\n${COLOR_ACCENT4} >${COLOR_RESET} '
+PS1='${debian_chroot:+($debian_chroot)}\[${COLOR_ACCENT1}\]\u\[${COLOR_ACCENT2}\]@\[${COLOR_ACCENT3}\]\h:\[${COLOR_ACCENT6}\]\w\[${COLOR_ACCENT5}\]$(__git_ps1 " (%s)")\n\[${COLOR_ACCENT4}\] >\[${COLOR_RESET}\] '
 PROMPT_COMMAND='echo'
 
 export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
