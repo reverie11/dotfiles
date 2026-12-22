@@ -3,3 +3,4 @@ COLOR_ACCENT2=  # @
 COLOR_ACCENT3=  # \h
 COLOR_ACCENT4=  # >
 COLOR_ACCENT5=  # __git_ps1
+COLOR_ACCENT6=  # \w
