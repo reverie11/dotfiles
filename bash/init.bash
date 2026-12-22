@@ -23,6 +23,8 @@ toggle_git_dirty(){
     fi
 }
 
+refresh_tmux_ssh() { eval "$(tmux show-env -s SSH_AUTH_SOCK)"; }
+
 export PS1='${debian_chroot:+($debian_chroot)}${COLOR_ACCENT1}\u${COLOR_ACCENT2}@${COLOR_ACCENT3}\h:${COLOR_ACCENT2}\w${COLOR_ACCENT5}$(__git_ps1 " (%s)")\n${COLOR_ACCENT4} >${COLOR_RESET} '
 PROMPT_COMMAND='echo'
 
@@ -41,6 +43,7 @@ alias nv="nvim"
 alias bs="source $BASHRC"
 alias rm="rm -i"
 alias py="python"
+alias ..="cd .."
 
 if command -v fastfetch >/dev/null 2>&1; then
   fastfetch
