@@ -33,6 +33,16 @@ set_term_title() {
     printf '\033]2;%s\033\\' "${title//[[:cntrl:]]/}" > "$tty"
 }
 
+# name the current tmux window; no argument goes back to automatic naming
+set_tmux_title() {
+    [ -n "$TMUX" ] || { echo "set_tmux_title: not inside tmux" >&2; return 1; }
+    if [ $# -eq 0 ]; then
+        tmux set-option -wu -t "$TMUX_PANE" automatic-rename
+    else
+        tmux rename-window -t "$TMUX_PANE" -- "$*"
+    fi
+}
+
 refresh_tmux_ssh() { eval "$(tmux show-env -s SSH_AUTH_SOCK)"; }
 
 PS1='${debian_chroot:+($debian_chroot)}\[${COLOR_ACCENT1}\]\u\[${COLOR_ACCENT2}\]@\[${COLOR_ACCENT3}\]\h:\[${COLOR_ACCENT6}\]\w\[${COLOR_ACCENT5}\]$(__git_ps1 " (%s)")\n\[${COLOR_ACCENT4}\] >\[${COLOR_RESET}\] '
