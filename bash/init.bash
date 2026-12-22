@@ -9,9 +9,10 @@ esac;
 
 CUR_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 
-source $CUR_DIR/colors.bash
-source $CUR_DIR/accents.bash
-source $CUR_DIR/git-prompt.sh
+source "$CUR_DIR/colors.bash"
+source "$CUR_DIR/accents.bash"
+source "$CUR_DIR/git-prompt.sh"
+unset CUR_DIR
 
 toggle_git_dirty(){
     if [  -z $GIT_PS1_SHOWDIRTYSTATE ]; then
@@ -21,6 +22,15 @@ toggle_git_dirty(){
         unset GIT_PS1_SHOWDIRTYSTATE
         printf "Git dirty state is hidden."
     fi
+}
+
+set_term_title() {
+    local title="$*" tty=/dev/tty
+    if [ -n "$TMUX" ]; then
+        tty="$(tmux display-message -p '#{client_tty}')"
+        [ -n "$tty" ] || return 1
+    fi
+    printf '\033]2;%s\033\\' "${title//[[:cntrl:]]/}" > "$tty"
 }
 
 refresh_tmux_ssh() { eval "$(tmux show-env -s SSH_AUTH_SOCK)"; }
