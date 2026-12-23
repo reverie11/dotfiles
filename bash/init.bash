@@ -48,6 +48,17 @@ refresh_tmux_ssh() { eval "$(tmux show-env -s SSH_AUTH_SOCK)"; }
 PS1='${debian_chroot:+($debian_chroot)}\[${COLOR_ACCENT1}\]\u\[${COLOR_ACCENT2}\]@\[${COLOR_ACCENT3}\]\h:\[${COLOR_ACCENT6}\]\w\[${COLOR_ACCENT5}\]$(__git_ps1 " (%s)")\n\[${COLOR_ACCENT4}\] >\[${COLOR_RESET}\] '
 PROMPT_COMMAND='echo'
 
+TMUX_COMPLETION_PLUGIN=$HOME/.config/tmux/plugins/tmux-bash-completion/completions/tmux
+if declare -F _comp_load >/dev/null; then
+  _comp_load tmux             # bash-completion >= 2.12
+elif declare -F __load_completion >/dev/null; then
+  __load_completion tmux      # bash-completion < 2.12
+fi
+if ! complete -p tmux >/dev/null 2>&1 && [ -f "$TMUX_COMPLETION_PLUGIN" ]; then
+  source "$TMUX_COMPLETION_PLUGIN"
+fi
+unset TMUX_COMPLETION_PLUGIN
+
 export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
 export XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
